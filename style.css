@@ -62,3 +62,11 @@ footer{border-top:1px solid var(--line);padding-top:1.2rem;padding-bottom:2rem;c
 :root[data-rain] .top{background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 :root[data-rain] .cards li,:root[data-rain] .steps li,:root[data-rain] .stats li{background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 :root[data-rain] .note{background:color-mix(in srgb,var(--tint) 62%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.examples{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.9rem}
+.examples li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+.examples p{margin:.2rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0 0;font:inherit;font-size:.95rem;user-select:all}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem 1.1rem;margin-bottom:.6rem}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin:.6rem 0 0;color:var(--muted)}
+:root[data-rain] .examples li,:root[data-rain] .faq details{background:color-mix(in srgb,var(--card) 62%,transparent)}
