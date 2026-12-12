@@ -1,5 +1,6 @@
-:root{--bg:#f6faf7;--fg:#13201a;--muted:#546159;--card:#fff;--line:#d9e4dc;--accent:#157137;--on-accent:#fff;--tint:#e6f3ea}
-@media (prefers-color-scheme:dark){:root{--bg:#070c09;--fg:#e4efe8;--muted:#98a8a0;--card:#0e1612;--line:#1e2b23;--accent:#45c46e;--on-accent:#03200c;--tint:#102017}}
+:root{--bg:#f6faf7;--fg:#13201a;--muted:#546159;--card:#fff;--line:#d9e4dc;--accent:#157137;--on-accent:#fff;--tint:#e6f3ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#070c09;--fg:#e4efe8;--muted:#98a8a0;--card:#0e1612;--line:#1e2b23;--accent:#45c46e;--on-accent:#03200c;--tint:#102017;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#070c09;--fg:#e4efe8;--muted:#98a8a0;--card:#0e1612;--line:#1e2b23;--accent:#45c46e;--on-accent:#03200c;--tint:#102017;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -47,3 +48,18 @@ footer{border-top:1px solid var(--line);padding-top:1.2rem;padding-bottom:2rem;c
 .stats li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
 .stats strong{display:block;font-size:2.2rem;line-height:1.1;color:var(--accent)}
 .stats span{color:var(--muted);font-size:.95rem}
+
+.theme{background:none;border:1px solid var(--line);border-radius:999px;width:2.2rem;height:2.2rem;padding:0;display:inline-grid;place-items:center;color:var(--muted);cursor:pointer}
+.theme:hover{color:var(--fg)}
+.theme:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.theme[hidden]{display:none}
+.theme svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun{display:none}
+:root[data-mode=dark] .theme .sun{display:block}
+:root[data-mode=dark] .theme .moon{display:none}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
+:root[data-rain] #rain{display:block}
+:root[data-rain] .top{background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-rain] main,:root[data-rain] footer{background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-rain] .cards li,:root[data-rain] .steps li,:root[data-rain] .stats li{background:color-mix(in srgb,var(--card) 75%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:root[data-rain] .note{background:color-mix(in srgb,var(--tint) 75%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}

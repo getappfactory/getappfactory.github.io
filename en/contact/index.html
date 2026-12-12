@@ -12,11 +12,13 @@
 <link rel="alternate" hreflang="x-default" href="/en/contact/">
 <link rel="canonical" href="https://getappfactory.github.io/en/contact/">
 <script>(function(){var h='en',a='/contact/',w;try{w=localStorage.getItem('lang')}catch(e){}if(!w){var l=navigator.languages||[navigator.language||''];for(var i=0;i<l.length&&!w;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(c==='uk'||c==='en')w=c}w=w||'en'}if(w!==h)location.replace(a+location.hash)})();</script>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 </head>
 <body>
+<canvas id="rain" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap">
 <a class="brand" href="/en/" aria-label="App Factory"><img src="/icon.svg" width="32" height="32" alt="">App Factory</a>
-<nav><a href="/en/privacy/">Privacy</a><a href="/en/contact/" aria-current="page">Contact</a><a class="lang" href="/contact/" hreflang="uk" onclick="try{localStorage.setItem('lang','uk')}catch(e){}">Українська</a></nav>
+<nav><a href="/en/privacy/">Privacy</a><a href="/en/contact/" aria-current="page">Contact</a><a class="lang" href="/contact/" hreflang="uk" onclick="try{localStorage.setItem('lang','uk')}catch(e){}">Українська</a><button type="button" id="theme" class="theme" hidden data-l="Light theme" data-d="Dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
 </div></header>
 <main class="wrap">
 <h1>Contact</h1>
@@ -29,5 +31,48 @@
 <p><a href="/en/privacy/">Questions about data: see the privacy policy</a></p>
 </main>
 <footer class="wrap"><p>App Factory · made for personal use</p></footer>
+<script>(function(){
+var R=document.documentElement,B=document.getElementById('theme'),cv=document.getElementById('rain'),
+mq=matchMedia('(prefers-color-scheme: dark)'),rm=matchMedia('(prefers-reduced-motion: reduce)'),
+G='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя0123456789{}[]()<>=;:/\\+-*&|!?#$%_~^',
+X=cv.getContext('2d'),N=G.length,MIN=8,MAX=26,FS=15,TA=.173,HA=.227,
+cw,ch,bl,W,H,cols,rows,hy,sp,ln,rg,pv,xf,nm,raf=0,last=0,on=0,s=1;
+function rnd(){s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}
+function iv(r){return(.6+.8*rnd())/r}
+function spawn(c){ln[c]=MIN+(rnd()*(MAX-MIN+1)|0);sp[c]=(3+3*rnd())*ch;
+for(var i=0,k=c*MAX;i<MAX;i++,k++){rg[k]=rnd()*N|0;pv[k]=rg[k];xf[k]=0;nm[k]=iv(i?1.2:4)*rnd()}
+hy[c]=-ch-(rnd()*(rows*2+1))*ch}
+function size(){var d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;X.setTransform(d,0,0,d,0,0);
+X.font=FS+'px monospace';X.textAlign='center';var w=0;for(var i=0;i<N;i++)w=Math.max(w,X.measureText(G[i]).width);
+var m=X.measureText('M'),a=m.fontBoundingBoxAscent||FS*.93,e=m.fontBoundingBoxDescent||FS*.25;
+cw=w*1.05;ch=Math.round((a+e)*.92);bl=Math.round(a*.92);cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);
+hy=new Float32Array(cols);sp=new Float32Array(cols);ln=new Uint8Array(cols);var n=cols*MAX;
+rg=new Uint8Array(n);pv=new Uint8Array(n);xf=new Float32Array(n);nm=new Float32Array(n);
+for(var c=0;c<cols;c++){spawn(c);hy[c]=(rnd()*(rows+MAX)-MAX/2)*ch}}
+function adv(dt){dt=Math.min(dt,.1);for(var c=0;c<cols;c++){var b=c*MAX;hy[c]+=sp[c]*dt;
+for(var i=0;i<ln[c];i++){var k=b+i;if(xf[k]>0)xf[k]=Math.max(0,xf[k]-dt/.15);
+if((nm[k]-=dt)<=0){nm[k]+=iv(i?1.2:4);if(nm[k]<0)nm[k]=iv(i?1.2:4);pv[k]=rg[k];rg[k]=rnd()*N|0;xf[k]=1}}
+if(hy[c]-(ln[c]-1)*ch>=H)spawn(c)}}
+function gl(x,y,a,g){if(a>.004){X.globalAlpha=a;X.fillText(G[g],x,y)}}
+function draw(){X.clearRect(0,0,W,H);
+for(var p=0;p<2;p++){X.fillStyle=p?'#a6efbd':'#45c46e';
+for(var c=0;c<cols;c++){var x=c*cw+cw/2,L=ln[c];
+for(var i=p?0:1;i<(p?1:L);i++){var y=hy[c]-i*ch;if(y>H||y<-ch)continue;
+var f=1-(i-1)/(L-1>1?L-1:1);f=f*f*(3-2*f);var a=(i<1?f*i:f)*(p?0:TA);if(p)a=HA;
+var k=c*MAX+i,t=xf[k];y+=bl;
+if(t>0){gl(x,y,a*t,pv[k]);gl(x,y,a*(1-t),rg[k])}else gl(x,y,a,rg[k])}}}
+X.globalAlpha=1}
+function loop(t){raf=requestAnimationFrame(loop);if(t-last<33)return;adv((t-last)/1000);last=t;draw()}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+function go(){stop();if(!on||document.hidden)return;if(rm.matches){draw();return}last=performance.now();raf=requestAnimationFrame(loop)}
+function dark(){var t=R.dataset.theme;return t?t==='dark':mq.matches}
+function sync(){var d=dark();R.dataset.mode=d?'dark':'light';B.setAttribute('aria-label',B.dataset[d?'l':'d']);
+if(d&&!on){on=1;R.dataset.rain='';size();adv(.001);draw()}else if(!d&&on){on=0;delete R.dataset.rain;stop()}go()}
+B.hidden=false;
+B.onclick=function(){var t=dark()?'light':'dark';R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}sync()};
+mq.addEventListener('change',sync);rm.addEventListener('change',go);
+document.addEventListener('visibilitychange',go);
+addEventListener('resize',function(){if(on){size();draw()}});
+sync()})();</script>
 </body>
 </html>
