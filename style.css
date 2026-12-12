@@ -60,6 +60,5 @@ footer{border-top:1px solid var(--line);padding-top:1.2rem;padding-bottom:2rem;c
 #rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
 :root[data-rain] #rain{display:block}
 :root[data-rain] .top{background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-:root[data-rain] main,:root[data-rain] footer{background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-:root[data-rain] .cards li,:root[data-rain] .steps li,:root[data-rain] .stats li{background:color-mix(in srgb,var(--card) 75%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-:root[data-rain] .note{background:color-mix(in srgb,var(--tint) 75%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:root[data-rain] .cards li,:root[data-rain] .steps li,:root[data-rain] .stats li{background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+:root[data-rain] .note{background:color-mix(in srgb,var(--tint) 62%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
